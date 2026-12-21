@@ -1,0 +1,1958 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xhtml="http://www.w3.org/1999/xhtml"
+     width="100%" height="100%" viewBox="0 0 1280 720">
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <xhtml:div style="width:100%;height:100%;margin:0;padding:0;overflow:hidden;">
+      <xhtml:iframe title="JUSTICE+ Holiday Edition"
+        style="width:100%;height:100%;border:0;display:block;"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads"
+        srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;JUSTICE+ · Holiday Edition&lt;/title&gt;
+&lt;style&gt;
+/* ============================================================
+   JUSTICE+  ·  Christmas Holiday Theme Shell
+   ============================================================ */
+:root {
+  --bg: #060908;
+  --panel: rgba(14, 22, 18, 0.94);
+  --line: rgba(248, 113, 113, 0.24);
+  --line-strong: rgba(251, 191, 36, 0.48);
+  --pink: #ef4444;          /* Festive Holly Red */
+  --pink-soft: rgba(239, 68, 68, 0.16);
+  --rose: #16a34a;          /* Evergreen Pine */
+  --amber: #fbbf24;         /* Warm Holiday Gold */
+  --blue: #38bdf8;          /* Frost Ice Blue */
+  --pine: #15803d;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.68);
+  --rail: 48px;
+  --radius: 14px;
+  --font: &quot;Inter&quot;, ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Christmas background aurora glows ---------- */
+.glow { position: fixed; pointer-events: none; border-radius: 50%; z-index: 0; }
+.glow.a { width: min(85vw, 850px); aspect-ratio: 1; left: -8rem; bottom: -8rem; background: rgba(220, 38, 38, 0.26); filter: blur(140px); }
+.glow.b { width: min(55vw, 520px); aspect-ratio: 1; left: 25%; top: -10rem; background: rgba(22, 163, 74, 0.22); filter: blur(130px); }
+.glow.c { width: min(50vw, 600px); aspect-ratio: 1; right: -10rem; top: -6rem; background: rgba(251, 191, 36, 0.16); filter: blur(140px); }
+
+/* ---------- Snowfall canvas (shown on non-URL shell/home pages) ---------- */
+#snowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+  transition: opacity 0.35s ease;
+}
+body.viewing-app #snowCanvas {
+  opacity: 0;
+}
+
+/* ---------- Twinkling Christmas string lights (home screen) ---------- */
+.holiday-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+  border-top: 2px solid rgba(22, 163, 74, 0.45);
+}
+.bulb {
+  width: 10px;
+  height: 16px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  margin-top: 4px;
+  position: relative;
+  animation: twinkle 1.8s infinite alternate ease-in-out;
+}
+.bulb::before {
+  content: &quot;&quot;;
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 6px;
+  height: 5px;
+  background: #14532d;
+  border-radius: 2px;
+}
+.bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 2px 14px #ef4444; animation-delay: 0s; }
+.bulb:nth-child(4n+2) { background: #22c55e; box-shadow: 0 2px 14px #22c55e; animation-delay: 0.45s; }
+.bulb:nth-child(4n+3) { background: #fbbf24; box-shadow: 0 2px 14px #fbbf24; animation-delay: 0.9s; }
+.bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 2px 14px #38bdf8; animation-delay: 1.35s; }
+@keyframes twinkle {
+  0% { opacity: 0.45; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+/* ---------- sidebar rail ---------- */
+.rail {
+  position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 70;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px 0;
+  background: rgba(12, 20, 16, 0.72);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--line);
+}
+.rail-group { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; }
+.rail-scroll {
+  flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 10px), transparent);
+  padding: 4px 0;
+}
+.rail-scroll::-webkit-scrollbar { display: none; }
+.rail-divider { width: 22px; height: 1px; background: var(--line); margin: 4px 0; flex-shrink: 0; }
+.rail-bottom { padding-top: 8px; border-top: 1px solid var(--line); width: 100%; }
+
+.nav-btn {
+  --tone: #f87171;
+  --tone-bg: var(--pink-soft);
+  position: relative; flex-shrink: 0;
+  width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: transparent; border: 1px solid transparent;
+  color: var(--tone);
+  transition: background .18s, border-color .18s, box-shadow .18s, transform .18s;
+}
+.nav-btn:nth-child(even) {
+  --tone: #4ade80;
+  --tone-bg: rgba(34, 197, 94, 0.16);
+}
+.nav-btn svg { width: 17px; height: 17px; transition: transform .18s; }
+.nav-btn:hover { background: var(--tone-bg); }
+.nav-btn:hover svg { transform: scale(1.1); }
+.nav-btn.active {
+  background: color-mix(in srgb, var(--tone) 26%, transparent);
+  border-color: var(--amber);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.35);
+  color: #fff;
+}
+.nav-btn.active::before {
+  content: &quot;&quot;; position: absolute; left: -8px; top: 7px; bottom: 7px; width: 3px;
+  border-radius: 0 3px 3px 0; background: var(--amber); box-shadow: 0 0 8px var(--amber);
+}
+.nav-btn.tone-amber { --tone: var(--amber); --tone-bg: rgba(251, 191, 36, 0.14); }
+.nav-btn.tone-blue  { --tone: var(--blue);  --tone-bg: rgba(56, 189, 248, 0.14); }
+.nav-btn.locked { opacity: .38; }
+.nav-btn.locked::after {
+  content: &quot;&quot;; position: absolute; right: 3px; bottom: 3px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--pink); border: 2px solid var(--bg);
+}
+
+/* tooltip &amp; sidebar page callout */
+.tooltip {
+  position: fixed; z-index: 85; pointer-events: none;
+  padding: 6px 10px; border-radius: 9px; font-size: 12px; font-weight: 600; white-space: nowrap;
+  background: var(--panel); border: 1px solid var(--line-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .6);
+  opacity: 0; transition: opacity .12s;
+}
+.tooltip.show { opacity: 1; }
+.tooltip kbd { margin-left: 8px; padding: 1px 5px; border-radius: 5px; font: 600 10px var(--font); color: var(--muted); border: 1px solid rgba(255,255,255,.15); }
+
+.rail-callout {
+  position: fixed; z-index: 84; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border-radius: 10px;
+  font-size: 12px; font-weight: 800; letter-spacing: .01em; white-space: nowrap;
+  color: #fef08a;
+  background: var(--panel);
+  border: 1px solid var(--amber);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .68), 0 0 18px rgba(251, 191, 36, 0.22);
+  opacity: 0; transform: translateX(-6px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.rail-callout svg { width: 14px; height: 14px; color: var(--amber); }
+.rail-callout.show { opacity: 1; transform: translateX(0); }
+
+/* ---------- main area ---------- */
+main { position: relative; z-index: 10; height: 100vh; margin-left: var(--rail); }
+.page { position: absolute; inset: 0; }
+.page iframe { width: 100%; height: 100%; border: 0; display: block; background: transparent; color-scheme: normal; }
+
+/* ---------- Borderless, Frameless Account &amp; Settings Overlay ---------- */
+.bare-overlay {
+  position: fixed;
+  inset: 0 0 0 var(--rail);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 7, 6, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: fade .14s ease-out;
+}
+.bare-panel {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+.bare-panel iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  display: block;
+  background: transparent;
+  color-scheme: normal;
+}
+
+/* home */
+.home { display: flex; align-items: center; justify-content: center; padding: 36px 24px; overflow-y: auto; }
+.home-inner { width: 100%; max-width: 920px; text-align: center; margin: auto; position: relative; }
+
+.holiday-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #fef08a;
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.25), rgba(22, 163, 74, 0.25));
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  margin-bottom: 14px;
+  box-shadow: 0 4px 20px rgba(220, 38, 38, 0.2);
+}
+
+.brand-wrap {
+  position: relative;
+  display: inline-block;
+}
+.santa-hat {
+  position: absolute;
+  top: -26px;
+  left: -22px;
+  width: 64px;
+  height: 64px;
+  transform: rotate(-18deg);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+.brand {
+  margin: 0; font-weight: 900; letter-spacing: -0.05em; line-height: .95;
+  font-size: clamp(3.2rem, 11vw, 7.5rem);
+  background: linear-gradient(180deg, #ffffff 30%, #fecaca 75%, #fde68a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 30px rgba(239, 68, 68, .22));
+}
+.brand span {
+  background: linear-gradient(180deg, #4ade80, #16a34a);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.tagline { margin: 16px 0 0; min-height: 2rem; font-size: clamp(1rem, 2.4vw, 1.5rem); font-weight: 300; letter-spacing: .02em; color: #fef9c3; }
+.cursor { display: inline-block; width: 2px; height: 1.1em; margin-left: 4px; vertical-align: -.16em; background: var(--amber); animation: blink .85s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.who {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 24px;
+  padding: 8px 14px 8px 8px; border-radius: 999px; font-size: 13px;
+  background: rgba(20, 32, 24, 0.65); border: 1px solid var(--line-strong);
+}
+.who img, .who .avatar { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: rgba(239, 68, 68, 0.22); display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #fca5a5; }
+.who button { background: none; border: 0; color: var(--amber); font-weight: 700; padding: 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 36px; text-align: left; }
+.tile {
+  position: relative; padding: 16px; border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .04), rgba(22, 163, 74, .05));
+  border: 1px solid rgba(255, 255, 255, .12);
+  transition: border-color .18s, background .18s, transform .18s, box-shadow .18s;
+}
+.tile:hover {
+  border-color: var(--amber);
+  background: linear-gradient(145deg, rgba(239, 68, 68, 0.16), rgba(22, 163, 74, 0.16));
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.18);
+  transform: translateY(-2px);
+}
+.tile svg { width: 22px; height: 22px; color: #f87171; }
+.tile:nth-child(even) svg { color: #4ade80; }
+.tile strong { display: block; margin-top: 10px; font-size: 14px; }
+.tile small { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
+.tile kbd { position: absolute; top: 12px; right: 12px; font: 600 10px var(--font); color: #fde68a; padding: 1px 6px; border-radius: 5px; border: 1px solid rgba(251, 191, 36, .28); }
+.tile.locked { opacity: .45; }
+
+/* partnerships section */
+.partners {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.partners-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.partners-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+.partner-form-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fef08a;
+  transition: background .15s, color .15s, transform .15s;
+}
+.partner-form-btn:hover {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #060908;
+  transform: translateY(-1px);
+}
+.partner-form-btn svg {
+  width: 13px;
+  height: 13px;
+}
+.partners-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.partner-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(251, 191, 36, .26);
+  transition: border-color .18s, background .18s;
+}
+.partner-card:hover {
+  border-color: var(--amber);
+  background: rgba(22, 163, 74, .1);
+}
+.partner-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.partner-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(22, 163, 74, 0.28));
+  border: 1px solid rgba(251, 191, 36, .45);
+  color: #fef08a;
+}
+.partner-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.partner-meta {
+  min-width: 0;
+}
+.partner-meta strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+}
+.partner-meta small {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+.partner-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.3), rgba(22, 163, 74, 0.3));
+  border: 1px solid var(--amber);
+  color: #fef08a;
+  transition: background .15s, color .15s, transform .15s;
+}
+.partner-open:hover {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #060908;
+  transform: translateY(-1px);
+}
+.partner-open svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* loading / error states inside pages */
+.state { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; color: var(--muted); font-size: 13px; }
+.spinner { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(251, 191, 36, .25); border-top-color: #ef4444; border-right-color: #22c55e; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.state .err { color: #fecaca; font-weight: 700; font-size: 14px; }
+.btn {
+  padding: 9px 16px; border-radius: 11px; font-size: 13px; font-weight: 700;
+  background: var(--pink-soft); border: 1px solid var(--line-strong); color: #fef08a;
+  transition: background .15s;
+}
+.btn:hover { background: rgba(239, 68, 68, .28); }
+.btn.primary { background: linear-gradient(90deg, #dc2626, #16a34a); border: 0; color: #fff; box-shadow: 0 0 20px rgba(239, 68, 68, .35); }
+.btn.danger { background: #dc2626; border: 0; color: #fff; }
+.btn.ghost { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); color: rgba(255,255,255,.8); }
+
+/* ---------- modals (ban / update log) ---------- */
+.scrim {
+  position: fixed; inset: 0; z-index: 65; padding: 16px; padding-left: calc(var(--rail) + 16px);
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  animation: fade .15s ease-out;
+}
+@keyframes fade { from { opacity: 0; } }
+.icon-btn { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+.icon-btn:hover { background: var(--pink-soft); }
+
+.card {
+  width: 100%; max-width: 480px; padding: 28px; border-radius: 24px;
+  background: #0b110e; border: 1px solid var(--line-strong);
+  box-shadow: 0 0 60px rgba(220, 38, 38, .25); animation: pop .18s ease-out;
+}
+@keyframes pop { from { transform: scale(.97); opacity: 0; } }
+.card h2 { margin: 12px 0 10px; font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
+.card .body { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.8); white-space: pre-line; max-height: 16rem; overflow-y: auto; }
+.card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: rgba(22, 163, 74, 0.25); border: 1px solid var(--amber); color: #fef08a; }
+.banned { text-align: center; border-color: rgba(239,68,68,.5); box-shadow: 0 0 60px rgba(239,68,68,.25); }
+.banned .mark { width: 56px; height: 56px; margin: 0 auto; border-radius: 16px; display: grid; place-items: center; font-size: 26px; font-weight: 900; color: #fca5a5; background: rgba(239,68,68,.18); border: 1px solid rgba(248,113,113,.45); }
+.banned .btn { width: 100%; margin-top: 18px; }
+#bannedScreen { z-index: 100; padding-left: 16px; background: rgba(0,0,0,.95); }
+#updateModal { z-index: 90; padding-left: 16px; }
+#partnerFormModal { z-index: 88; }
+.form-sheet {
+  width: 100%;
+  max-width: 760px;
+  height: 86vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.75);
+  animation: pop .18s ease-out;
+}
+.form-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.form-sheet-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fef08a;
+}
+.form-sheet-body {
+  flex: 1;
+  background: transparent;
+  overflow-y: auto;
+  padding: 20px 22px;
+}
+.pform {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pform-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pform-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fde68a;
+  letter-spacing: 0.02em;
+}
+.pform-field input,
+.pform-field select,
+.pform-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .15s, background .15s;
+}
+.pform-field input:focus,
+.pform-field select:focus,
+.pform-field textarea:focus {
+  border-color: var(--amber);
+  background: rgba(255, 255, 255, 0.08);
+}
+.pform-field select option {
+  background: #0b110e;
+  color: #fff;
+}
+.pform-field textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+.pform-radios {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0;
+}
+.pform-radio {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #fff;
+  cursor: pointer;
+}
+.pform-radio input[type=&quot;radio&quot;] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+.pform-other-input {
+  flex: 1;
+  padding: 7px 10px !important;
+  font-size: 12px !important;
+}
+.pform-expect {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+.pform-expect strong {
+  display: block;
+  color: #fde68a;
+  margin-bottom: 3px;
+}
+.pform-status {
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pform-status.ok {
+  background: rgba(22, 163, 74, 0.22);
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  color: #bbf7d0;
+}
+.pform-status.err {
+  background: rgba(220, 38, 38, 0.22);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  color: #fecaca;
+}
+.pform-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* toasts */
+.toasts {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  max-width: 340px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fef08a;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.alert { color: #fff; border-color: var(--pink); background: rgba(127, 29, 29, 0.92); }
+.toast.out { opacity: 0; transform: translateY(6px); }
+
+/* top-right clock &amp; Christmas countdown */
+.clock {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 25;
+  text-align: right;
+  pointer-events: none;
+}
+body.viewing-app .clock { opacity: 0; }
+.clock-time {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.clock-time small { font-size: 0.48em; font-weight: 700; color: var(--amber); margin-left: 4px; }
+.clock-date { margin-top: 4px; font-size: 11px; font-weight: 600; color: var(--muted); }
+.xmas-popup {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fef08a;
+  background: rgba(14, 22, 18, 0.85);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+.xmas-popup span { opacity: .7; font-weight: 600; margin-right: 1px; }
+
+/* page label pill */
+.page-label {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 80;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fef08a;
+  background: var(--panel);
+  border: 1px solid var(--amber);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.page-label svg { width: 14px; height: 14px; color: var(--amber); }
+.page-label.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* sidebar position variants */
+body.horizontal .rail {
+  width: 100%;
+  height: var(--rail);
+  inset: auto 0 0 0;
+  flex-direction: row;
+  padding: 0 10px;
+  border-right: 0;
+  border-top: 1px solid var(--line);
+}
+body.horizontal.sb-top .rail {
+  inset: 0 0 auto 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+body.horizontal .rail-group { flex-direction: row; width: auto; height: 100%; }
+body.horizontal .rail-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 4px;
+  mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+}
+body.horizontal .rail-divider { width: 1px; height: 22px; margin: 0 4px; }
+body.horizontal .rail-bottom { padding-top: 0; border-top: 0; padding-left: 8px; border-left: 1px solid var(--line); width: auto; }
+body.horizontal .nav-btn.active::before {
+  left: 7px; right: 7px; top: auto; bottom: -7px; width: auto; height: 3px; border-radius: 3px 3px 0 0;
+}
+body.horizontal.sb-top .nav-btn.active::before { top: -7px; bottom: auto; border-radius: 0 0 3px 3px; }
+body.horizontal main { margin-left: 0; margin-bottom: var(--rail); height: calc(100vh - var(--rail)); }
+body.horizontal.sb-top main { margin-bottom: 0; margin-top: var(--rail); }
+body.horizontal .bare-overlay { inset: 0 0 var(--rail) 0; }
+body.horizontal.sb-top .bare-overlay { inset: var(--rail) 0 0 0; }
+body.horizontal.sb-top .clock { top: calc(var(--rail) + 14px); }
+
+body.sb-right .rail { inset: 0 0 0 auto; border-right: 0; border-left: 1px solid var(--line); }
+body.sb-right .nav-btn.active::before { left: auto; right: -8px; border-radius: 3px 0 0 3px; }
+body.sb-right main { margin-left: 0; margin-right: var(--rail); }
+body.sb-right .bare-overlay { inset: 0 var(--rail) 0 0; }
+body.sb-right .clock { right: calc(var(--rail) + 20px); }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;horizontal sb-top&quot; data-sidebar=&quot;top&quot;&gt;
+
+&lt;!-- Ambient Christmas Glows --&gt;
+&lt;div class=&quot;glow a&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;glow b&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;glow c&quot;&gt;&lt;/div&gt;
+
+&lt;!-- Gentle Snowfall Canvas (auto-hides inside apps) --&gt;
+&lt;canvas id=&quot;snowCanvas&quot; aria-hidden=&quot;true&quot;&gt;&lt;/canvas&gt;
+
+&lt;!-- Sidebar Rail --&gt;
+&lt;aside class=&quot;rail&quot; aria-label=&quot;Primary navigation&quot;&gt;
+  &lt;div class=&quot;rail-group rail-scroll&quot; id=&quot;navMain&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;rail-group rail-bottom&quot; id=&quot;navBottom&quot;&gt;&lt;/div&gt;
+&lt;/aside&gt;
+
+&lt;div class=&quot;tooltip&quot; id=&quot;tooltip&quot; role=&quot;tooltip&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;rail-callout&quot; id=&quot;railCallout&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;page-label&quot; id=&quot;pageLabel&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+
+&lt;!-- Main Content Area --&gt;
+&lt;main id=&quot;pages&quot;&gt;
+  &lt;section class=&quot;page home&quot; id=&quot;page-home&quot;&gt;
+    &lt;!-- Twinkling Christmas String Lights --&gt;
+    &lt;div class=&quot;holiday-lights&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bulb&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Top-right Clock &amp; Christmas Countdown --&gt;
+    &lt;div class=&quot;clock&quot; aria-live=&quot;off&quot;&gt;
+      &lt;div class=&quot;clock-time&quot; id=&quot;clockTime&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;clock-date&quot; id=&quot;clockDate&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;xmas-popup&quot; id=&quot;xmasPopup&quot;&gt;🎄 &lt;span id=&quot;xmasTimer&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;home-inner&quot;&gt;
+      &lt;div class=&quot;holiday-pill&quot;&gt;❄️ Holiday Edition · Merry Christmas 🎄&lt;/div&gt;
+      &lt;div&gt;
+        &lt;div class=&quot;brand-wrap&quot;&gt;
+          &lt;svg class=&quot;santa-hat&quot; viewBox=&quot;0 0 64 64&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+            &lt;path d=&quot;M12 42C14 20 34 8 52 24C44 26 38 30 36 42H12Z&quot; fill=&quot;#dc2626&quot;/&gt;
+            &lt;rect x=&quot;8&quot; y=&quot;39&quot; width=&quot;32&quot; height=&quot;10&quot; rx=&quot;5&quot; fill=&quot;#ffffff&quot;/&gt;
+            &lt;circle cx=&quot;53&quot; cy=&quot;25&quot; r=&quot;6&quot; fill=&quot;#ffffff&quot;/&gt;
+          &lt;/svg&gt;
+          &lt;h1 class=&quot;brand&quot;&gt;JUSTICE&lt;span&gt;+&lt;/span&gt;&lt;/h1&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;tagline&quot;&gt;&lt;span id=&quot;typewriter&quot;&gt;&lt;/span&gt;&lt;span class=&quot;cursor&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/p&gt;
+      &lt;div class=&quot;who&quot; id=&quot;whoChip&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;tiles&quot; id=&quot;homeTiles&quot;&gt;&lt;/div&gt;
+
+      &lt;!-- Partnerships Section --&gt;
+      &lt;section class=&quot;partners&quot; aria-label=&quot;Partnerships&quot;&gt;
+        &lt;div class=&quot;partners-head&quot;&gt;
+          &lt;div class=&quot;partners-label&quot;&gt;🤝 Partnerships&lt;/div&gt;
+          &lt;button type=&quot;button&quot; class=&quot;partner-form-btn&quot; id=&quot;openPartnerFormBtn&quot;&gt;
+            &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z&quot;/&gt;&lt;polyline points=&quot;14 2 14 8 20 8&quot;/&gt;&lt;line x1=&quot;12&quot; y1=&quot;18&quot; x2=&quot;12&quot; y2=&quot;12&quot;/&gt;&lt;line x1=&quot;9&quot; y1=&quot;15&quot; x2=&quot;15&quot; y2=&quot;15&quot;/&gt;&lt;/svg&gt;
+            Open Partnership Form
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;partners-grid&quot;&gt;
+          &lt;div class=&quot;partner-card&quot;&gt;
+            &lt;div class=&quot;partner-info&quot;&gt;
+              &lt;div class=&quot;partner-icon&quot;&gt;
+                &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z&quot;/&gt;&lt;/svg&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;partner-meta&quot;&gt;
+                &lt;strong&gt;Lunar Games&lt;/strong&gt;
+                &lt;small&gt;Official Partner&lt;/small&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;a class=&quot;partner-open&quot; href=&quot;https://sites.google.com/students.wcpss.net/mathandelafun-2/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+              Open
+              &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6&quot;/&gt;&lt;polyline points=&quot;15 3 21 3 21 9&quot;/&gt;&lt;line x1=&quot;10&quot; y1=&quot;14&quot; x2=&quot;21&quot; y2=&quot;3&quot;/&gt;&lt;/svg&gt;
+            &lt;/a&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;partner-card&quot;&gt;
+            &lt;div class=&quot;partner-info&quot;&gt;
+              &lt;div class=&quot;partner-icon&quot;&gt;
+                &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M12 2L2 7l10 5 10-5-10-5z&quot;/&gt;&lt;path d=&quot;M2 17l10 5 10-5&quot;/&gt;&lt;path d=&quot;M2 12l10 5 10-5&quot;/&gt;&lt;/svg&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;partner-meta&quot;&gt;
+                &lt;strong&gt;Ultimate Shark Stash&lt;/strong&gt;
+                &lt;small&gt;Official Partner&lt;/small&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;a class=&quot;partner-open&quot; href=&quot;https://sites.google.com/students.wcpss.net/sharkfive/uss&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+              Open
+              &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6&quot;/&gt;&lt;polyline points=&quot;15 3 21 3 21 9&quot;/&gt;&lt;line x1=&quot;10&quot; y1=&quot;14&quot; x2=&quot;21&quot; y2=&quot;3&quot;/&gt;&lt;/svg&gt;
+            &lt;/a&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;partner-card&quot;&gt;
+            &lt;div class=&quot;partner-info&quot;&gt;
+              &lt;div class=&quot;partner-icon&quot;&gt;
+                &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z&quot;/&gt;&lt;polyline points=&quot;14 2 14 8 20 8&quot;/&gt;&lt;line x1=&quot;16&quot; y1=&quot;13&quot; x2=&quot;8&quot; y2=&quot;13&quot;/&gt;&lt;line x1=&quot;16&quot; y1=&quot;17&quot; x2=&quot;8&quot; y2=&quot;17&quot;/&gt;&lt;/svg&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;partner-meta&quot;&gt;
+                &lt;strong&gt;WCPSS Unblocking association&lt;/strong&gt;
+                &lt;small&gt;Official Partner&lt;/small&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;a class=&quot;partner-open&quot; href=&quot;https://docs.google.com/document/d/1kuZJi0tr4AKrVgKYlTtlw7ElA1e7i-LpXx3z7FPWOqY/edit?usp=sharing&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+              Open
+              &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6&quot;/&gt;&lt;polyline points=&quot;15 3 21 3 21 9&quot;/&gt;&lt;line x1=&quot;10&quot; y1=&quot;14&quot; x2=&quot;21&quot; y2=&quot;3&quot;/&gt;&lt;/svg&gt;
+            &lt;/a&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;partner-card&quot;&gt;
+            &lt;div class=&quot;partner-info&quot;&gt;
+              &lt;div class=&quot;partner-icon&quot;&gt;
+                &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;rect x=&quot;2&quot; y=&quot;6&quot; width=&quot;20&quot; height=&quot;12&quot; rx=&quot;4&quot;/&gt;&lt;path d=&quot;M6 12h4M8 10v4&quot;/&gt;&lt;circle cx=&quot;15&quot; cy=&quot;11&quot; r=&quot;.8&quot;/&gt;&lt;circle cx=&quot;17.5&quot; cy=&quot;13&quot; r=&quot;.8&quot;/&gt;&lt;/svg&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;partner-meta&quot;&gt;
+                &lt;strong&gt;Future Games&lt;/strong&gt;
+                &lt;small&gt;Official Partner&lt;/small&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;a class=&quot;partner-open&quot; href=&quot;https://sites.google.com/students.wcpss.net/future-games&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+              Open
+              &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6&quot;/&gt;&lt;polyline points=&quot;15 3 21 3 21 9&quot;/&gt;&lt;line x1=&quot;10&quot; y1=&quot;14&quot; x2=&quot;21&quot; y2=&quot;3&quot;/&gt;&lt;/svg&gt;
+            &lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;!-- Borderless Account &amp; Settings Overlay --&gt;
+&lt;div class=&quot;bare-overlay hidden&quot; id=&quot;bareOverlay&quot;&gt;
+  &lt;div class=&quot;bare-panel hidden&quot; id=&quot;bare-account&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;bare-panel hidden&quot; id=&quot;bare-settings&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Suspended Account Screen --&gt;
+&lt;div class=&quot;scrim hidden&quot; id=&quot;bannedScreen&quot; role=&quot;alertdialog&quot; aria-modal=&quot;true&quot;&gt;
+  &lt;div class=&quot;card banned&quot;&gt;
+    &lt;div class=&quot;mark&quot;&gt;!&lt;/div&gt;
+    &lt;h2&gt;Account Suspended&lt;/h2&gt;
+    &lt;p class=&quot;body&quot; id=&quot;bannedReason&quot;&gt;&lt;/p&gt;
+    &lt;button class=&quot;btn danger&quot; type=&quot;button&quot; id=&quot;bannedSignOut&quot;&gt;Sign Out&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Update Log Modal --&gt;
+&lt;div class=&quot;scrim hidden&quot; id=&quot;updateModal&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;div class=&quot;row&quot;&gt;
+      &lt;span class=&quot;badge&quot; id=&quot;updateBadge&quot;&gt;UPDATE&lt;/span&gt;
+      &lt;button class=&quot;icon-btn&quot; type=&quot;button&quot; data-ack-update aria-label=&quot;Close&quot;&gt;✕&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;h2 id=&quot;updateTitle&quot;&gt;What&#x27;s New on JUSTICE+&lt;/h2&gt;
+    &lt;div class=&quot;body&quot; id=&quot;updateBody&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;foot&quot;&gt;&lt;button class=&quot;btn primary&quot; type=&quot;button&quot; data-ack-update&gt;Got it!&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Partnership Form Modal --&gt;
+&lt;div class=&quot;scrim hidden&quot; id=&quot;partnerFormModal&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;partnerFormTitle&quot;&gt;
+  &lt;div class=&quot;form-sheet&quot; style=&quot;height:auto; max-height:88vh;&quot;&gt;
+    &lt;div class=&quot;form-sheet-head&quot;&gt;
+      &lt;h2 id=&quot;partnerFormTitle&quot;&gt;🎁 JUSTICE+ Partnership Application&lt;/h2&gt;
+      &lt;button class=&quot;icon-btn&quot; type=&quot;button&quot; id=&quot;closePartnerFormBtn&quot; aria-label=&quot;Close&quot;&gt;✕&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;form-sheet-body&quot;&gt;
+      &lt;form class=&quot;pform&quot; id=&quot;partnerForm&quot; action=&quot;https://formsubmit.co/ajax/bcarter9@students.wcpss.net&quot; method=&quot;POST&quot;&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;_subject&quot; value=&quot;New JUSTICE+ Partnership Request&quot;&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;_template&quot; value=&quot;table&quot;&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;_captcha&quot; value=&quot;false&quot;&gt;
+
+        &lt;div class=&quot;pform-field&quot;&gt;
+          &lt;label for=&quot;pfSiteName&quot;&gt;Website name *&lt;/label&gt;
+          &lt;input id=&quot;pfSiteName&quot; name=&quot;Website name&quot; type=&quot;text&quot; placeholder=&quot;Your answer&quot; required&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;pform-field&quot;&gt;
+          &lt;label for=&quot;pfSiteUrl&quot;&gt;Website url *&lt;/label&gt;
+          &lt;input id=&quot;pfSiteUrl&quot; name=&quot;Website url&quot; type=&quot;url&quot; placeholder=&quot;Your answer&quot; required&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;pform-field&quot;&gt;
+          &lt;label&gt;website Type *&lt;/label&gt;
+          &lt;div class=&quot;pform-radios&quot;&gt;
+            &lt;label class=&quot;pform-radio&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;website Type&quot; value=&quot;sites&quot; required&gt; &lt;span&gt;sites&lt;/span&gt;&lt;/label&gt;
+            &lt;label class=&quot;pform-radio&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;website Type&quot; value=&quot;doc&quot;&gt; &lt;span&gt;doc&lt;/span&gt;&lt;/label&gt;
+            &lt;label class=&quot;pform-radio&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;website Type&quot; value=&quot;slides&quot;&gt; &lt;span&gt;slides&lt;/span&gt;&lt;/label&gt;
+            &lt;label class=&quot;pform-radio&quot;&gt;
+              &lt;input type=&quot;radio&quot; name=&quot;website Type&quot; value=&quot;Other&quot; id=&quot;pfTypeOtherRadio&quot;&gt;
+              &lt;span&gt;Other:&lt;/span&gt;
+              &lt;input type=&quot;text&quot; id=&quot;pfTypeOtherText&quot; class=&quot;pform-other-input&quot; placeholder=&quot;Specify type...&quot; aria-label=&quot;Other website type&quot;&gt;
+            &lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;pform-expect&quot;&gt;
+          &lt;strong&gt;What to expect&lt;/strong&gt;
+          We must have access to be in your site and it must be set to public, Must have at least 3 or more features, Must be unblocked for wake county schools
+        &lt;/div&gt;
+
+        &lt;div id=&quot;partnerFormStatus&quot; class=&quot;pform-status hidden&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
+
+        &lt;div class=&quot;pform-actions&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn ghost&quot; id=&quot;cancelPartnerFormBtn&quot;&gt;Cancel&lt;/button&gt;
+          &lt;button type=&quot;submit&quot; class=&quot;btn primary&quot; id=&quot;submitPartnerFormBtn&quot;&gt;Submit Request&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;toasts&quot; id=&quot;toasts&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+(function () {
+&quot;use strict&quot;;
+
+/* ---------------- settings ---------------- */
+const CONFIG = {
+  rawBase: &quot;https://raw.githubusercontent.com/Mistyitz/scaling-octo-succotash/main/&quot;,
+  ownerEmails: [&quot;bcarter9@students.wcpss.net&quot;, &quot;pointberry8@gmail.com&quot;],
+  devEmails: [&quot;bcarter9@students.wcpss.net&quot;, &quot;shpersinger@students.wcpss.net&quot;, &quot;abohra2@students.wcpss.net&quot;],
+  storage: {
+    session: &quot;justice_plus_session_backup&quot;,
+    userDoc: (uid) =&gt; `justice_plus_user_doc_${uid}`,
+    globalMod: &quot;justice_plus_global_mod_cache&quot;,
+    sidebar: &quot;justice_plus_sidebar_position&quot;,
+    selectedBrowser: &quot;justice_selected_browser&quot;,
+    installedPlugins: &quot;justice_plus_installed_plugins&quot;,
+    seenUpdate: (id) =&gt; `justice_plus_seen_update_${id}`
+  },
+  phrases: [
+    &quot;Play Without Limits.&quot;,
+    &quot;Happy Holidays from JUSTICE+!&quot;,
+    &quot;Explore Without Boundaries.&quot;,
+    &quot;Music, Games &amp; Winter Cheer.&quot;,
+    &quot;Your Digital Universe.&quot;
+  ],
+  frameSandbox: &quot;allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads&quot;
+};
+
+const ICONS = {
+  home: &#x27;&lt;path d=&quot;M3 10.5 12 3l9 7.5&quot;/&gt;&lt;path d=&quot;M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5&quot;/&gt;&lt;path d=&quot;M9.5 20v-6h5v6&quot;/&gt;&#x27;,
+  play: &#x27;&lt;rect x=&quot;2&quot; y=&quot;6&quot; width=&quot;20&quot; height=&quot;12&quot; rx=&quot;4&quot;/&gt;&lt;path d=&quot;M6 12h4M8 10v4&quot;/&gt;&lt;circle cx=&quot;15&quot; cy=&quot;11&quot; r=&quot;.8&quot;/&gt;&lt;circle cx=&quot;17.5&quot; cy=&quot;13&quot; r=&quot;.8&quot;/&gt;&#x27;,
+  apps: &#x27;&lt;rect x=&quot;3.5&quot; y=&quot;3.5&quot; width=&quot;7&quot; height=&quot;7&quot; rx=&quot;1.5&quot;/&gt;&lt;rect x=&quot;13.5&quot; y=&quot;3.5&quot; width=&quot;7&quot; height=&quot;7&quot; rx=&quot;1.5&quot;/&gt;&lt;rect x=&quot;3.5&quot; y=&quot;13.5&quot; width=&quot;7&quot; height=&quot;7&quot; rx=&quot;1.5&quot;/&gt;&lt;rect x=&quot;13.5&quot; y=&quot;13.5&quot; width=&quot;7&quot; height=&quot;7&quot; rx=&quot;1.5&quot;/&gt;&#x27;,
+  shop: &#x27;&lt;path d=&quot;M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z&quot;/&gt;&lt;path d=&quot;M3 6h18&quot;/&gt;&lt;path d=&quot;M16 10a4 4 0 0 1-8 0&quot;/&gt;&#x27;,
+  chat: &#x27;&lt;path d=&quot;M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z&quot;/&gt;&#x27;,
+  listen: &#x27;&lt;path d=&quot;M9 18V5l12-2v13&quot;/&gt;&lt;circle cx=&quot;6&quot; cy=&quot;18&quot; r=&quot;3&quot;/&gt;&lt;circle cx=&quot;18&quot; cy=&quot;16&quot; r=&quot;3&quot;/&gt;&#x27;,
+  watch: &#x27;&lt;rect x=&quot;2.5&quot; y=&quot;5&quot; width=&quot;19&quot; height=&quot;14&quot; rx=&quot;2.5&quot;/&gt;&lt;path d=&quot;m10 9 5.5 3-5.5 3z&quot;/&gt;&#x27;,
+  browse: &#x27;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;9&quot;/&gt;&lt;path d=&quot;m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z&quot;/&gt;&#x27;,
+  modboard: &#x27;&lt;path d=&quot;M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z&quot;/&gt;&lt;path d=&quot;m9 12 2 2 4-4&quot;/&gt;&#x27;,
+  devboard: &#x27;&lt;path d=&quot;m16 18 6-6-6-6M8 6l-6 6 6 6&quot;/&gt;&#x27;,
+  account: &#x27;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;4&quot;/&gt;&lt;path d=&quot;M4.5 20a7.5 7.5 0 0 1 15 0&quot;/&gt;&#x27;,
+  settings: &#x27;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;/&gt;&lt;path d=&quot;M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z&quot;/&gt;&#x27;,
+  star: &#x27;&lt;path d=&quot;m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.1 2 9.3l6.9-1z&quot;/&gt;&#x27;
+};
+
+const PAGES = [
+  { key: &quot;home&quot;,     label: &quot;Home&quot;,   home: true },
+  { key: &quot;play&quot;,     label: &quot;Play&quot;,   path: &quot;Pages/game&quot;,          blurb: &quot;Games library&quot;,      lockable: true },
+  { key: &quot;apps&quot;,     label: &quot;Apps&quot;,   path: &quot;Pages/apps.html&quot;,     blurb: &quot;Tools and apps&quot;,     lockable: true },
+  { key: &quot;shop&quot;,     label: &quot;Shop&quot;,   path: &quot;Plugins/shop.html&quot;,   blurb: &quot;App store &amp; plugins&quot;, lockable: true },
+  { key: &quot;chat&quot;,     label: &quot;Chat&quot;,   path: &quot;Pages/chat.html&quot;,     blurb: &quot;Talk with friends&quot;,  lockable: true },
+  { key: &quot;listen&quot;,   label: &quot;Listen&quot;, path: &quot;Pages/SongSparrow.html&quot;, blurb: &quot;SongSparrow music&quot;, lockable: true },
+  { key: &quot;watch&quot;,    label: &quot;Watch&quot;,  path: &quot;Pages/Watch.html&quot;,    blurb: &quot;Shows and videos&quot;,   lockable: true },
+  { key: &quot;browse&quot;,   label: &quot;Browse&quot;, path: &quot;Pages/Browser.html&quot;,  blurb: &quot;Web browser&quot;,        lockable: true },
+  { key: &quot;modboard&quot;, label: &quot;ModBoard&quot;, path: &quot;Pages/ModBoard.html&quot;, role: &quot;admin&quot;, tone: &quot;amber&quot; },
+  { key: &quot;devboard&quot;, label: &quot;Developer Dashboard&quot;, path: &quot;Pages/developer/Dashboard.html&quot;, role: &quot;dev&quot;, tone: &quot;blue&quot; }
+];
+const SHEETS = [
+  { key: &quot;account&quot;,  label: &quot;Account&quot;,  path: &quot;Pages/account.html&quot; },
+  { key: &quot;settings&quot;, label: &quot;Settings&quot;, path: &quot;Pages/Settings.html&quot; }
+];
+
+/* ---------------- tiny helpers ---------------- */
+const $ = (id) =&gt; document.getElementById(id);
+const esc = (s) =&gt; String(s ?? &quot;&quot;).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, (c) =&gt; ({ &quot;&amp;&quot;: &quot;&amp;amp;&quot;, &quot;&lt;&quot;: &quot;&amp;lt;&quot;, &quot;&gt;&quot;: &quot;&amp;gt;&quot;, &#x27;&quot;&#x27;: &quot;&amp;quot;&quot;, &quot;&#x27;&quot;: &quot;&amp;#39;&quot; }[c]));
+const svg = (body) =&gt; `&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;${body}&lt;/svg&gt;`;
+const store = {
+  get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} },
+  del(key) { try { localStorage.removeItem(key); } catch {} }
+};
+
+function applyUserDocPreferences(data) {
+  if (!data || typeof data !== &quot;object&quot;) return;
+  if (data.sidebarPosition) {
+    setSidebar(data.sidebarPosition);
+  }
+  const browserId = data.preferences?.browserId;
+  if (browserId) {
+    try { localStorage.setItem(CONFIG.storage.selectedBrowser, browserId); } catch {}
+    document.querySelectorAll(&quot;iframe&quot;).forEach((f) =&gt; {
+      try {
+        f.contentWindow.postMessage({
+          type: &quot;JUSTICE_BROWSER_CHANGED&quot;,
+          browserId,
+          url: data.preferences?.browserUrl
+        }, &quot;*&quot;);
+      } catch {}
+    });
+  }
+}
+
+function safeSvgBody(markup) {
+  if (!markup) return ICONS.star;
+  try {
+    const doc = new DOMParser().parseFromString(`&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;${markup}&lt;/svg&gt;`, &quot;image/svg+xml&quot;);
+    if (doc.querySelector(&quot;parsererror&quot;)) return ICONS.star;
+    doc.querySelectorAll(&quot;script, foreignObject, iframe, a, use, image, style&quot;).forEach((n) =&gt; n.remove());
+    doc.querySelectorAll(&quot;*&quot;).forEach((n) =&gt; {
+      [...n.attributes].forEach((a) =&gt; {
+        if (/^on/i.test(a.name) || /javascript:/i.test(a.value) || /href$/i.test(a.name)) n.removeAttribute(a.name);
+      });
+    });
+    return doc.documentElement.innerHTML || ICONS.star;
+  } catch { return ICONS.star; }
+}
+
+/* ---------------- state ---------------- */
+const state = {
+  user: null,
+  userDoc: null,
+  global: Object.assign({ disabledApps: {}, updateLog: {}, customApps: [], liveAlert: null }, store.get(CONFIG.storage.globalMod, {})),
+  current: &quot;home&quot;,
+  sheet: null,
+  pendingRoute: null,
+  loaded: new Map(),
+  lastAlertId: null,
+  preloadStarted: false,
+  signOut: null
+};
+
+const cached = store.get(CONFIG.storage.session, null);
+if (cached &amp;&amp; cached.uid) {
+  state.user = { uid: cached.uid, email: cached.email || &quot;&quot;, displayName: cached.displayName || &quot;&quot;, photoURL: cached.photoURL || &quot;&quot; };
+  state.userDoc = store.get(CONFIG.storage.userDoc(cached.uid), null);
+  applyUserDocPreferences(state.userDoc);
+}
+
+const email = () =&gt; (state.user?.email || &quot;&quot;).toLowerCase();
+const isSignedIn = () =&gt; Boolean(state.user?.uid);
+const isOwner = () =&gt; CONFIG.ownerEmails.includes(email());
+const isAdmin = () =&gt; isOwner() || state.userDoc?.isAdmin === true;
+const isDev = () =&gt; CONFIG.devEmails.includes(email()) || Boolean(state.userDoc?.isDev);
+const isBanned = () =&gt; !isAdmin() &amp;&amp; Boolean(state.userDoc?.banned);
+const canSee = (p) =&gt; !p.role || (p.role === &quot;admin&quot; ? isAdmin() : p.role === &quot;dev&quot; ? isDev() : p.role === &quot;admin_dev&quot; ? isAdmin() || isDev() : true);
+const isLocked = (key) =&gt; !isAdmin() &amp;&amp; Boolean(state.global.disabledApps?.[key] || state.userDoc?.disabledApps?.[key]);
+
+function customPages() {
+  const dbList = Array.isArray(state.global.customApps) ? state.global.customApps : [];
+  const dbMapped = dbList
+    .filter((a) =&gt; a &amp;&amp; a.id &amp;&amp; /^[\w-]+$/.test(a.id))
+    .map((a) =&gt; ({ key: a.id, label: a.name || &quot;App&quot;, custom: true, code: a.code || &quot;&quot;, icon: safeSvgBody(a.logoSvg), role: a.visibility === &quot;admin&quot; ? &quot;admin&quot; : a.visibility === &quot;admin_dev&quot; ? &quot;admin_dev&quot; : null, lockable: true }));
+
+  const shopList = isSignedIn() &amp;&amp; Array.isArray(state.userDoc?.installedPlugins) ? state.userDoc.installedPlugins : [];
+  const shopMapped = shopList
+    .filter((p) =&gt; p &amp;&amp; p.id &amp;&amp; p.path &amp;&amp; /^[\w-]+$/.test(p.id))
+    .map((p) =&gt; ({ key: p.id, label: p.name || &quot;Plugin&quot;, custom: true, path: p.path, blurb: &quot;Installed plugin&quot;, icon: ICONS.star, lockable: true }));
+
+  return [...dbMapped, ...shopMapped].filter(canSee);
+}
+const allPages = () =&gt; [...PAGES.filter(canSee), ...customPages()];
+const findPage = (key) =&gt; allPages().find((p) =&gt; p.key === key);
+
+/* ---------------- toast ---------------- */
+function toast(message, kind) {
+  const el = document.createElement(&quot;div&quot;);
+  el.className = &quot;toast&quot; + (kind === &quot;alert&quot; ? &quot; alert&quot; : &quot;&quot;);
+  el.textContent = message;
+  $(&quot;toasts&quot;).appendChild(el);
+  while ($(&quot;toasts&quot;).children.length &gt; 3) $(&quot;toasts&quot;).firstChild.remove();
+  setTimeout(() =&gt; { el.classList.add(&quot;out&quot;); setTimeout(() =&gt; el.remove(), 300); }, kind === &quot;alert&quot; ? 7000 : 3400);
+}
+
+/* ---------------- loading pages from GitHub ---------------- */
+async function fetchRepoFile(path) {
+  const res = await fetch(`${CONFIG.rawBase}${path}?t=${Date.now()}`, { cache: &quot;no-store&quot; });
+  if (!res.ok) throw new Error(`HTTP ${res.status} while loading ${path}`);
+  return res.text();
+}
+
+function showLoading(host, label) {
+  host.innerHTML = `&lt;div class=&quot;state&quot;&gt;&lt;div class=&quot;spinner&quot;&gt;&lt;/div&gt;&lt;span&gt;Loading ${esc(label)}…&lt;/span&gt;&lt;/div&gt;`;
+}
+
+function showError(host, label, err, retry) {
+  host.innerHTML = `&lt;div class=&quot;state&quot;&gt;&lt;p class=&quot;err&quot;&gt;Couldn&#x27;t load ${esc(label)}&lt;/p&gt;&lt;p&gt;${esc(err.message || err)}&lt;/p&gt;&lt;button class=&quot;btn&quot; type=&quot;button&quot;&gt;Try again&lt;/button&gt;&lt;/div&gt;`;
+  host.querySelector(&quot;button&quot;).addEventListener(&quot;click&quot;, retry);
+}
+
+function mountFrame(host, html, title) {
+  host.innerHTML = &quot;&quot;;
+  const frame = document.createElement(&quot;iframe&quot;);
+  frame.title = `JUSTICE+ ${title}`;
+  frame.setAttribute(&quot;sandbox&quot;, CONFIG.frameSandbox);
+  frame.setAttribute(&quot;allow&quot;, &quot;autoplay; fullscreen; gamepad; clipboard-read; clipboard-write&quot;);
+  frame.allowFullscreen = true;
+  frame.setAttribute(&quot;allowtransparency&quot;, &quot;true&quot;);
+  host.appendChild(frame);
+  const doc = frame.contentDocument || frame.contentWindow.document;
+  doc.open();
+  doc.write(html || &quot;&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&#x27;background:transparent&#x27;&gt;&lt;/body&gt;&lt;/html&gt;&quot;);
+  doc.close();
+  frame.addEventListener(&quot;load&quot;, () =&gt; syncFrames());
+  syncFrames();
+  return frame;
+}
+
+function pageHost(page) {
+  let host = $(`page-${page.key}`);
+  if (!host) {
+    host = document.createElement(&quot;section&quot;);
+    host.className = &quot;page hidden&quot;;
+    host.id = `page-${page.key}`;
+    if (page.custom) host.dataset.custom = &quot;true&quot;;
+    $(&quot;pages&quot;).appendChild(host);
+  }
+  return host;
+}
+
+async function loadPage(page, force, { background = false } = {}) {
+  const host = pageHost(page);
+  if (page.custom &amp;&amp; !page.path) {
+    const hash = `${page.label}|${page.code}`;
+    if (!force &amp;&amp; state.loaded.get(page.key) === hash) return;
+    state.loaded.set(page.key, hash);
+    mountFrame(host, page.code, page.label);
+    return;
+  }
+  if (!force &amp;&amp; state.loaded.has(page.key)) return;
+  state.loaded.set(page.key, &quot;loading&quot;);
+  if (!background) showLoading(host, page.label);
+  try {
+    const html = await fetchRepoFile(page.path);
+    mountFrame(host, html, page.label);
+    state.loaded.set(page.key, &quot;ok&quot;);
+  } catch (err) {
+    state.loaded.delete(page.key);
+    if (!background) showError(host, page.label, err, () =&gt; loadPage(page, true));
+  }
+}
+window.reloadGitHubSection = (key) =&gt; {
+  const p = findPage(key);
+  if (p) { loadPage(p, true); return; }
+  const s = SHEETS.find((x) =&gt; x.key === key);
+  if (s) loadSheetContent(s, true);
+};
+
+/* ---------------- Borderless Sheet Loader &amp; Background Preloader ---------------- */
+async function loadSheetContent(sheet, force, { background = false } = {}) {
+  const panel = $(`bare-${sheet.key}`);
+  if (!panel) return;
+  if (!force &amp;&amp; state.loaded.has(`sheet:${sheet.key}`)) return;
+  state.loaded.set(`sheet:${sheet.key}`, &quot;loading&quot;);
+  if (!background) showLoading(panel, sheet.label);
+  try {
+    const html = await fetchRepoFile(sheet.path);
+    mountFrame(panel, html, sheet.label);
+    state.loaded.set(`sheet:${sheet.key}`, &quot;ok&quot;);
+  } catch (err) {
+    state.loaded.delete(`sheet:${sheet.key}`);
+    if (!background) showError(panel, sheet.label, err, () =&gt; loadSheetContent(sheet, true));
+  }
+}
+
+function preloadInBackground() {
+  if (state.preloadStarted) return;
+  state.preloadStarted = true;
+
+  SHEETS.forEach((s) =&gt; loadSheetContent(s, false, { background: true }));
+
+  if (isSignedIn()) {
+    const apps = allPages().filter((p) =&gt; !p.home &amp;&amp; !isLocked(p.key));
+    apps.forEach((p, idx) =&gt; {
+      setTimeout(() =&gt; {
+        if (isSignedIn() &amp;&amp; !state.loaded.has(p.key)) {
+          loadPage(p, false, { background: true });
+        }
+      }, 450 + idx * 400);
+    });
+  }
+}
+
+/* ---------------- navigation ---------------- */
+function go(key, { quiet } = {}) {
+  const page = findPage(key);
+  if (!page) {
+    if (!isSignedIn() &amp;&amp; key &amp;&amp; key !== &quot;home&quot;) {
+      state.pendingRoute = key;
+      openSheet(&quot;account&quot;);
+      return;
+    }
+    if (key !== &quot;home&quot;) go(&quot;home&quot;, { quiet: true });
+    return;
+  }
+
+  if (!page.home) {
+    if (!isSignedIn()) {
+      state.pendingRoute = page.key;
+      if (!quiet) toast(`Sign in to open ${page.label}…`);
+      openSheet(&quot;account&quot;);
+      return;
+    }
+    if (isLocked(page.key)) {
+      if (!quiet) toast(&quot;An administrator has turned this off for now.&quot;);
+      return;
+    }
+  }
+
+  closeSheet();
+  state.current = page.key;
+  document.body.classList.toggle(&quot;viewing-app&quot;, !page.home);
+  document.querySelectorAll(&quot;#pages &gt; .page&quot;).forEach((s) =&gt; s.classList.toggle(&quot;hidden&quot;, s.id !== `page-${page.key}`));
+  if (!page.home) { pageHost(page).classList.remove(&quot;hidden&quot;); loadPage(page); }
+  const wanted = page.home ? &quot;&quot; : `#${page.key}`;
+  if (location.hash !== wanted) history.replaceState(null, &quot;&quot;, wanted || location.pathname + location.search);
+  markActive();
+}
+
+function openSheet(key, force) {
+  const sheet = SHEETS.find((s) =&gt; s.key === key);
+  if (!sheet) return;
+  state.sheet = key;
+  $(&quot;bareOverlay&quot;).classList.remove(&quot;hidden&quot;);
+  SHEETS.forEach((s) =&gt; {
+    const el = $(`bare-${s.key}`);
+    if (el) el.classList.toggle(&quot;hidden&quot;, s.key !== key);
+  });
+  markActive();
+  loadSheetContent(sheet, force);
+}
+
+function closeSheet() {
+  if (!state.sheet) return;
+  state.sheet = null;
+  $(&quot;bareOverlay&quot;).classList.add(&quot;hidden&quot;);
+  SHEETS.forEach((s) =&gt; $(`bare-${s.key}`)?.classList.add(&quot;hidden&quot;));
+  markActive();
+}
+
+/* ---------------- drawing the nav ---------------- */
+function navButton(page, index) {
+  const tone = page.tone ? ` tone-${page.tone}` : &quot;&quot;;
+  const shortcut = index &amp;&amp; index &lt; 10 ? index : &quot;&quot;;
+  return `&lt;button type=&quot;button&quot; class=&quot;nav-btn${tone}&quot; data-go=&quot;${esc(page.key)}&quot; aria-label=&quot;${esc(page.label)}&quot; data-tip=&quot;${esc(page.label)}&quot; data-kbd=&quot;${shortcut}&quot;&gt;${svg(page.icon || ICONS[page.key] || ICONS.star)}&lt;/button&gt;`;
+}
+
+function renderNav() {
+  const visible = allPages();
+  const core = visible.filter((p) =&gt; !p.custom &amp;&amp; !p.role);
+  const staff = visible.filter((p) =&gt; !p.custom &amp;&amp; p.role);
+  const custom = visible.filter((p) =&gt; p.custom);
+  let n = 0;
+  $(&quot;navMain&quot;).innerHTML =
+    core.map((p) =&gt; navButton(p, ++n)).join(&quot;&quot;) +
+    (custom.length ? `&lt;div class=&quot;rail-divider&quot;&gt;&lt;/div&gt;` + custom.map((p) =&gt; navButton(p, ++n)).join(&quot;&quot;) : &quot;&quot;) +
+    (staff.length ? `&lt;div class=&quot;rail-divider&quot;&gt;&lt;/div&gt;` + staff.map((p) =&gt; navButton(p)).join(&quot;&quot;) : &quot;&quot;);
+  $(&quot;navBottom&quot;).innerHTML = SHEETS.map((s) =&gt; `&lt;button type=&quot;button&quot; class=&quot;nav-btn&quot; data-sheet=&quot;${s.key}&quot; aria-label=&quot;${s.label}&quot; data-tip=&quot;${s.label}&quot;&gt;${svg(ICONS[s.key])}&lt;/button&gt;`).join(&quot;&quot;);
+
+  $(&quot;homeTiles&quot;).innerHTML = visible.filter((p) =&gt; !p.home &amp;&amp; !p.role).map((p, i) =&gt;
+    `&lt;button type=&quot;button&quot; class=&quot;tile&quot; data-go=&quot;${esc(p.key)}&quot;&gt;${i &lt; 8 ? `&lt;kbd&gt;${i + 2}&lt;/kbd&gt;` : &quot;&quot;}${svg(p.icon || ICONS[p.key] || ICONS.star)}&lt;strong&gt;${esc(p.label)}&lt;/strong&gt;&lt;small&gt;${esc(p.blurb || &quot;Custom app&quot;)}&lt;/small&gt;&lt;/button&gt;`
+  ).join(&quot;&quot;);
+
+  const keys = new Set(visible.map((p) =&gt; p.key));
+  document.querySelectorAll(&#x27;#pages &gt; .page[data-custom=&quot;true&quot;]&#x27;).forEach((s) =&gt; {
+    const k = s.id.slice(5);
+    if (!keys.has(k)) { s.remove(); state.loaded.delete(k); }
+  });
+  if (!keys.has(state.current)) go(&quot;home&quot;, { quiet: true });
+  markActive();
+}
+
+let lastShownKey = &quot;home&quot;;
+function showPageName(key) {
+  const page = findPage(key) || SHEETS.find((s) =&gt; s.key === key);
+  const label = page ? page.label : &quot;JUSTICE+&quot;;
+  document.title = !page || page.home ? &quot;JUSTICE+ · Holiday Edition&quot; : `${label} · JUSTICE+`;
+  if (key === lastShownKey) return;
+  lastShownKey = key;
+
+  const topPill = $(&quot;pageLabel&quot;);
+  const railCallout = $(&quot;railCallout&quot;);
+
+  if (!page) {
+    topPill.classList.remove(&quot;show&quot;);
+    railCallout.classList.remove(&quot;show&quot;);
+    return;
+  }
+
+  if (page.home) {
+    topPill.classList.remove(&quot;show&quot;);
+  } else {
+    topPill.innerHTML = svg(page.icon || ICONS[page.key] || ICONS.star) + esc(label);
+    topPill.classList.add(&quot;show&quot;);
+    clearTimeout(topPill._t);
+    topPill._t = setTimeout(() =&gt; topPill.classList.remove(&quot;show&quot;), 1800);
+  }
+
+  const navBtn = document.querySelector(`.rail .nav-btn[data-go=&quot;${key}&quot;], .rail .nav-btn[data-sheet=&quot;${key}&quot;]`);
+  if (navBtn) {
+    const r = navBtn.getBoundingClientRect();
+    railCallout.innerHTML = svg(page.icon || ICONS[page.key] || ICONS.star) + `&lt;span&gt;${esc(label)}&lt;/span&gt;`;
+    railCallout.classList.add(&quot;show&quot;);
+
+    const w = railCallout.offsetWidth;
+    const h = railCallout.offsetHeight;
+    const pos = document.body.dataset.sidebar;
+    let x = r.right + 10;
+    let y = r.top + r.height / 2 - h / 2;
+
+    if (document.body.classList.contains(&quot;horizontal&quot;)) {
+      x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+      y = pos === &quot;top&quot; ? r.bottom + 10 : r.top - h - 10;
+    } else if (pos === &quot;right&quot;) {
+      x = r.left - w - 10;
+    }
+
+    railCallout.style.left = `${x}px`;
+    railCallout.style.top = `${y}px`;
+    clearTimeout(railCallout._t);
+    railCallout._t = setTimeout(() =&gt; railCallout.classList.remove(&quot;show&quot;), 2000);
+  }
+}
+
+function markActive() {
+  const activeKey = state.sheet || state.current;
+  showPageName(activeKey);
+  document.querySelectorAll(&quot;[data-go], [data-sheet]&quot;).forEach((b) =&gt; {
+    const key = b.dataset.go || b.dataset.sheet;
+    b.classList.toggle(&quot;active&quot;, key === activeKey &amp;&amp; b.classList.contains(&quot;nav-btn&quot;));
+    b.classList.toggle(&quot;locked&quot;, isLocked(key) &amp;&amp; Boolean(findPage(key)?.lockable));
+    if (b.classList.contains(&quot;nav-btn&quot;)) b.setAttribute(&quot;aria-current&quot;, key === activeKey ? &quot;page&quot; : &quot;false&quot;);
+  });
+}
+
+function renderWho() {
+  const chip = $(&quot;whoChip&quot;);
+  if (!isSignedIn()) {
+    chip.innerHTML = `&lt;span class=&quot;avatar&quot;&gt;🎄&lt;/span&gt;&lt;span&gt;Not signed in ·&lt;/span&gt;&lt;button type=&quot;button&quot; data-sheet=&quot;account&quot;&gt;Sign in&lt;/button&gt;`;
+    return;
+  }
+  const name = state.userDoc?.displayName || state.user.displayName || state.user.email.split(&quot;@&quot;)[0] || &quot;Player&quot;;
+  const photo = state.userDoc?.photoURL || state.user.photoURL;
+  const roles = [isAdmin() &amp;&amp; &quot;Admin&quot;, isDev() &amp;&amp; &quot;Dev&quot;].filter(Boolean).join(&quot; · &quot;);
+  chip.innerHTML = (photo ? `&lt;img src=&quot;${esc(photo)}&quot; alt=&quot;&quot; referrerpolicy=&quot;no-referrer&quot;&gt;` : `&lt;span class=&quot;avatar&quot;&gt;${esc(name[0].toUpperCase())}&lt;/span&gt;`) +
+    `&lt;span&gt;Signed in as &lt;strong&gt;${esc(name)}&lt;/strong&gt;${roles ? ` · ${roles}` : &quot;&quot;}&lt;/span&gt;`;
+}
+
+/* ---------------- moderation ---------------- */
+function applyModeration() {
+  renderNav();
+  renderWho();
+
+  $(&quot;bannedScreen&quot;).classList.toggle(&quot;hidden&quot;, !isBanned());
+  if (isBanned()) {
+    $(&quot;bannedReason&quot;).textContent = state.userDoc?.banReason || &quot;Your JUSTICE+ account has been suspended by an administrator.&quot;;
+    closeSheet();
+  }
+
+  const page = findPage(state.current);
+  if (!page) go(&quot;home&quot;, { quiet: true });
+  else if (!page.home &amp;&amp; isLocked(page.key)) { toast(&quot;An administrator has turned this app off.&quot;); go(&quot;home&quot;, { quiet: true }); }
+
+  const upd = state.global.updateLog;
+  if (upd &amp;&amp; upd.enabled &amp;&amp; upd.versionId &amp;&amp; !isBanned() &amp;&amp; !store.get(CONFIG.storage.seenUpdate(upd.versionId), false)) {
+    $(&quot;updateBadge&quot;).textContent = upd.versionTag || &quot;UPDATE&quot;;
+    $(&quot;updateTitle&quot;).textContent = upd.title || &quot;What&#x27;s New on JUSTICE+&quot;;
+    $(&quot;updateBody&quot;).textContent = upd.body || &quot;&quot;;
+    $(&quot;updateModal&quot;).dataset.version = upd.versionId;
+    $(&quot;updateModal&quot;).classList.remove(&quot;hidden&quot;);
+  }
+
+  const alert = state.global.liveAlert;
+  if (alert &amp;&amp; alert.id &amp;&amp; alert.text &amp;&amp; alert.id !== state.lastAlertId &amp;&amp; Date.now() - (alert.sentAtMs || 0) &lt; 60000) {
+    state.lastAlertId = alert.id;
+    toast(`Admin alert: ${alert.text}`, &quot;alert&quot;);
+  }
+  syncFrames();
+}
+
+/* ---------------- talking to child pages ---------------- */
+function syncFrames() {
+  const payload = {
+    type: &quot;JUSTICE_SYNC_SESSION&quot;,
+    session: state.user,
+    userDoc: state.userDoc,
+    globalSettings: state.global,
+    isAdmin: isAdmin(),
+    isDev: isDev(),
+    isOwner: isOwner()
+  };
+  document.querySelectorAll(&quot;iframe&quot;).forEach((f) =&gt; {
+    try {
+      f.contentWindow.JusticeAuth = window.JusticeAuth;
+      f.contentWindow.postMessage(payload, location.origin === &quot;null&quot; ? &quot;*&quot; : location.origin);
+    } catch {}
+  });
+}
+
+function fromOwnFrame(source) {
+  return [...document.querySelectorAll(&quot;iframe&quot;)].some((f) =&gt; f.contentWindow === source);
+}
+
+window.addEventListener(&quot;message&quot;, (e) =&gt; {
+  const d = e.data;
+  if (!d || typeof d !== &quot;object&quot; || !fromOwnFrame(e.source)) return;
+  switch (d.type) {
+    case &quot;JUSTICE_REQUEST_SESSION&quot;:
+      syncFrames();
+      break;
+    case &quot;JUSTICE_AUTH_SIGNED_IN&quot;:
+      if (d.session &amp;&amp; d.session.uid) {
+        Justice.setUser(d.session);
+        toast(`Happy Holidays, ${d.session.displayName || d.session.email || &quot;Player&quot;}!`);
+      }
+      break;
+    case &quot;JUSTICE_AUTH_SIGNED_OUT&quot;:
+      Justice.setUser(null);
+      break;
+    case &quot;JUSTICE_CLOSE_SHEET&quot;:
+      closeSheet();
+      break;
+    case &quot;JUSTICE_SET_SIDEBAR&quot;:
+      setSidebar(d.position);
+      if (state.user?.uid &amp;&amp; window.JusticeSaveUserDoc) {
+        state.userDoc = { ...(state.userDoc || {}), sidebarPosition: d.position };
+        store.set(CONFIG.storage.userDoc(state.user.uid), state.userDoc);
+        window.JusticeSaveUserDoc(state.user.uid, { sidebarPosition: d.position });
+      }
+      break;
+    case &quot;JUSTICE_BROWSER_CHANGED&quot;:
+      if (d.browserId) {
+        try { localStorage.setItem(CONFIG.storage.selectedBrowser, d.browserId); } catch {}
+        if (state.user?.uid) {
+          const prefs = { ...(state.userDoc?.preferences || {}), browserId: d.browserId, ...(d.url ? { browserUrl: d.url } : {}) };
+          state.userDoc = { ...(state.userDoc || {}), preferences: prefs };
+          store.set(CONFIG.storage.userDoc(state.user.uid), state.userDoc);
+          if (window.JusticeSaveUserDoc) window.JusticeSaveUserDoc(state.user.uid, { preferences: prefs });
+        }
+      }
+      break;
+    case &quot;JUSTICE_CUSTOM_APPS_UPDATED&quot;:
+      if (Array.isArray(d.customApps)) Justice.setGlobal({ ...state.global, customApps: d.customApps });
+      break;
+    case &quot;JUSTICE_PLUGINS_UPDATED&quot;:
+      if (Array.isArray(d.plugins) &amp;&amp; state.user?.uid &amp;&amp; window.JusticeSavePlugins) {
+        state.userDoc = { ...(state.userDoc || {}), installedPlugins: d.plugins };
+        store.set(CONFIG.storage.userDoc(state.user.uid), state.userDoc);
+        renderNav();
+        syncFrames();
+        window.JusticeSavePlugins(state.user.uid, d.plugins);
+      }
+      break;
+    case &quot;JUSTICE_USER_SETTINGS_UPDATED&quot;:
+      if (d.settings &amp;&amp; typeof d.settings === &quot;object&quot; &amp;&amp; state.user?.uid) {
+        state.userDoc = { ...(state.userDoc || {}), ...d.settings };
+        store.set(CONFIG.storage.userDoc(state.user.uid), state.userDoc);
+        applyUserDocPreferences(state.userDoc);
+        applyModeration();
+        if (window.JusticeSaveUserDoc) window.JusticeSaveUserDoc(state.user.uid, d.settings);
+      }
+      break;
+  }
+});
+
+/* ---------------- public hooks ---------------- */
+const Justice = window.Justice = {
+  setUser(user) {
+    const before = state.user?.uid;
+    state.user = user &amp;&amp; user.uid ? { uid: user.uid, email: user.email || &quot;&quot;, displayName: user.displayName || &quot;&quot;, photoURL: user.photoURL || &quot;&quot; } : null;
+    if (state.user) {
+      store.set(CONFIG.storage.session, { ...state.user, savedAt: Date.now() });
+      if (!state.userDoc || before !== state.user.uid) {
+        state.userDoc = store.get(CONFIG.storage.userDoc(state.user.uid), null);
+      }
+      applyUserDocPreferences(state.userDoc);
+    } else {
+      store.del(CONFIG.storage.session);
+      state.userDoc = null;
+      state.preloadStarted = false;
+    }
+
+    applyModeration();
+
+    if (state.user) {
+      state.preloadStarted = false;
+      preloadInBackground();
+
+      if (state.sheet === &quot;account&quot; &amp;&amp; !before) closeSheet();
+
+      if (state.pendingRoute) {
+        const target = state.pendingRoute;
+        state.pendingRoute = null;
+        go(target);
+      }
+    } else if (state.current !== &quot;home&quot;) {
+      go(&quot;home&quot;, { quiet: true });
+    }
+  },
+  setUserDoc(data) {
+    state.userDoc = data;
+    if (state.user?.uid &amp;&amp; data) {
+      store.set(CONFIG.storage.userDoc(state.user.uid), data);
+      applyUserDocPreferences(data);
+    }
+    applyModeration();
+    if (state.user &amp;&amp; state.pendingRoute &amp;&amp; findPage(state.pendingRoute)) {
+      const target = state.pendingRoute;
+      state.pendingRoute = null;
+      go(target);
+    }
+  },
+  setGlobal(data) {
+    if (!data || typeof data !== &quot;object&quot;) return;
+    state.global = {
+      disabledApps: data.disabledApps || {},
+      updateLog: data.updateLog || {},
+      customApps: Array.isArray(data.customApps) ? data.customApps : [],
+      liveAlert: data.liveAlert || null
+    };
+    store.set(CONFIG.storage.globalMod, state.global);
+    applyModeration();
+  },
+  get user() { return state.user; }
+};
+
+window.JusticeAuth = {
+  getUser: () =&gt; state.user,
+  isAdmin, isDev, isOwner,
+  getModerationState: () =&gt; ({ user: state.user, userDoc: state.userDoc, global: state.global }),
+  signOut: () =&gt; state.signOut ? state.signOut() : Promise.resolve()
+};
+window.justiceSignOutUser = window.JusticeAuth.signOut;
+Object.defineProperties(window, {
+  justiceCurrentUser: { get: () =&gt; state.user, configurable: true },
+  justiceUserDocData: { get: () =&gt; state.userDoc, configurable: true },
+  justiceGlobalSettings: { get: () =&gt; state.global, configurable: true }
+});
+
+window.openIntentionalGameTab = (url) =&gt; {
+  if (!/^https?:\/\//i.test(url || &quot;&quot;)) return;
+  const win = window.open(url, &quot;_blank&quot;, &quot;noopener&quot;);
+  if (!win) toast(&quot;Your browser blocked the new tab. Allow pop-ups for this site.&quot;);
+};
+
+window.addEventListener(&quot;storage&quot;, (e) =&gt; {
+  if (e.key === CONFIG.storage.session) {
+    const s = e.newValue ? JSON.parse(e.newValue) : null;
+    if ((s?.uid || null) !== (state.user?.uid || null)) Justice.setUser(s);
+  } else if (e.key === CONFIG.storage.sidebar) {
+    applySidebar();
+  } else if (e.key === CONFIG.storage.globalMod &amp;&amp; e.newValue) {
+    try { Justice.setGlobal(JSON.parse(e.newValue)); } catch {}
+  }
+});
+
+/* ---------------- events ---------------- */
+document.addEventListener(&quot;click&quot;, (e) =&gt; {
+  const goBtn = e.target.closest(&quot;[data-go]&quot;);
+  if (goBtn) { go(goBtn.dataset.go); return; }
+  const sheetBtn = e.target.closest(&quot;[data-sheet]&quot;);
+  if (sheetBtn) { state.sheet === sheetBtn.dataset.sheet ? closeSheet() : openSheet(sheetBtn.dataset.sheet); return; }
+  if (e.target.closest(&quot;[data-ack-update]&quot;)) {
+    const id = $(&quot;updateModal&quot;).dataset.version;
+    if (id) store.set(CONFIG.storage.seenUpdate(id), 1);
+    $(&quot;updateModal&quot;).classList.add(&quot;hidden&quot;);
+  }
+});
+
+$(&quot;bareOverlay&quot;).addEventListener(&quot;click&quot;, (e) =&gt; {
+  if (e.target === $(&quot;bareOverlay&quot;) || e.target.classList.contains(&quot;bare-panel&quot;)) closeSheet();
+});
+$(&quot;bannedSignOut&quot;).addEventListener(&quot;click&quot;, () =&gt; window.JusticeAuth.signOut().catch(() =&gt; {}));
+
+const PARTNER_FORM_URL = &quot;https://docs.google.com/forms/d/e/1FAIpQLSfKy567iU-mYhlzDekc9onzGwRD9kK1b3ARi5LaOLbUI7AW9A/viewform?embedded=true&quot;;
+function openPartnerForm() {
+  const modal = $(&quot;partnerFormModal&quot;);
+  const status = $(&quot;partnerFormStatus&quot;);
+  status.classList.add(&quot;hidden&quot;);
+  status.textContent = &quot;&quot;;
+  modal.classList.remove(&quot;hidden&quot;);
+  setTimeout(() =&gt; $(&quot;pfSiteName&quot;)?.focus(), 40);
+}
+function closePartnerForm() {
+  $(&quot;partnerFormModal&quot;).classList.add(&quot;hidden&quot;);
+}
+$(&quot;openPartnerFormBtn&quot;).addEventListener(&quot;click&quot;, openPartnerForm);
+$(&quot;closePartnerFormBtn&quot;).addEventListener(&quot;click&quot;, closePartnerForm);
+$(&quot;cancelPartnerFormBtn&quot;).addEventListener(&quot;click&quot;, closePartnerForm);
+$(&quot;partnerFormModal&quot;).addEventListener(&quot;click&quot;, (e) =&gt; {
+  if (e.target === $(&quot;partnerFormModal&quot;)) closePartnerForm();
+});
+
+$(&quot;partnerForm&quot;).addEventListener(&quot;submit&quot;, async (e) =&gt; {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const submitBtn = $(&quot;submitPartnerFormBtn&quot;);
+  const status = $(&quot;partnerFormStatus&quot;);
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = &quot;Sending…&quot;;
+  status.classList.add(&quot;hidden&quot;);
+
+  try {
+    const formData = new FormData(form);
+    if ($(&quot;pfTypeOtherRadio&quot;)?.checked) {
+      const otherVal = ($(&quot;pfTypeOtherText&quot;)?.value || &quot;&quot;).trim();
+      formData.set(&quot;website Type&quot;, otherVal ? `Other: ${otherVal}` : &quot;Other&quot;);
+    }
+    const payload = Object.fromEntries(formData.entries());
+    const res = await fetch(form.action, {
+      method: &quot;POST&quot;,
+      headers: {
+        &quot;Content-Type&quot;: &quot;application/json&quot;,
+        &quot;Accept&quot;: &quot;application/json&quot;
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() =&gt; ({}));
+    if (!res.ok || data.success === &quot;false&quot; || data.success === false) {
+      throw new Error(data.message || `Request failed (${res.status})`);
+    }
+    status.textContent = &quot;Partnership request sent! We&#x27;ll review it soon.&quot;;
+    status.className = &quot;pform-status ok&quot;;
+    form.reset();
+    toast(&quot;Partnership request sent!&quot;);
+  } catch (err) {
+    status.textContent = `Could not send: ${err.message || &quot;Please try again.&quot;}`;
+    status.className = &quot;pform-status err&quot;;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = &quot;Submit Request&quot;;
+  }
+});
+
+$(&quot;pfTypeOtherText&quot;)?.addEventListener(&quot;focus&quot;, () =&gt; {
+  if ($(&quot;pfTypeOtherRadio&quot;)) $(&quot;pfTypeOtherRadio&quot;).checked = true;
+});
+
+window.addEventListener(&quot;hashchange&quot;, () =&gt; go(location.hash.slice(1) || &quot;home&quot;));
+
+const tip = $(&quot;tooltip&quot;);
+document.addEventListener(&quot;pointerover&quot;, (e) =&gt; {
+  const b = e.target.closest(&quot;.nav-btn[data-tip]&quot;);
+  if (!b) { tip.classList.remove(&quot;show&quot;); return; }
+  const r = b.getBoundingClientRect();
+  tip.innerHTML = esc(b.dataset.tip) + (b.dataset.kbd ? `&lt;kbd&gt;${b.dataset.kbd}&lt;/kbd&gt;` : &quot;&quot;);
+  tip.classList.add(&quot;show&quot;);
+  const w = tip.offsetWidth, h = tip.offsetHeight, pos = document.body.dataset.sidebar;
+  let x = r.right + 10, y = r.top + r.height / 2 - h / 2;
+  if (document.body.classList.contains(&quot;horizontal&quot;)) {
+    x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+    y = pos === &quot;top&quot; ? r.bottom + 10 : r.top - h - 10;
+  } else if (pos === &quot;right&quot;) {
+    x = r.left - w - 10;
+  }
+  tip.style.left = `${x}px`;
+  tip.style.top = `${y}px`;
+});
+
+/* ---------------- sidebar position (defaults to &quot;top&quot;) ---------------- */
+const SIDEBAR_SPOTS = [&quot;left&quot;, &quot;right&quot;, &quot;top&quot;, &quot;bottom&quot;];
+const phone = matchMedia(&quot;(max-width: 640px)&quot;);
+function applySidebar(pos) {
+  if (!SIDEBAR_SPOTS.includes(pos)) pos = store.get(CONFIG.storage.sidebar, &quot;top&quot;);
+  if (!SIDEBAR_SPOTS.includes(pos)) pos = &quot;top&quot;;
+  const b = document.body;
+  const horizontal = pos === &quot;top&quot; || pos === &quot;bottom&quot; || phone.matches;
+  b.classList.toggle(&quot;horizontal&quot;, horizontal);
+  b.classList.toggle(&quot;sb-top&quot;, pos === &quot;top&quot;);
+  b.classList.toggle(&quot;sb-right&quot;, pos === &quot;right&quot; &amp;&amp; !horizontal);
+  b.dataset.sidebar = pos;
+}
+function setSidebar(pos) {
+  if (!SIDEBAR_SPOTS.includes(pos)) return;
+  store.set(CONFIG.storage.sidebar, pos);
+  applySidebar(pos);
+}
+window.JusticeSetSidebar = setSidebar;
+phone.addEventListener(&quot;change&quot;, () =&gt; applySidebar());
+applySidebar();
+
+/* ---------------- clock &amp; live Christmas countdown ---------------- */
+(function clockAndCountdown() {
+  const t = $(&quot;clockTime&quot;), d = $(&quot;clockDate&quot;), xmas = $(&quot;xmasTimer&quot;);
+  const timeFmt = new Intl.DateTimeFormat(undefined, { hour: &quot;numeric&quot;, minute: &quot;2-digit&quot; });
+  const dateFmt = new Intl.DateTimeFormat(undefined, { weekday: &quot;long&quot;, month: &quot;long&quot;, day: &quot;numeric&quot; });
+
+  function drawClock() {
+    const now = new Date();
+    const parts = timeFmt.formatToParts(now);
+    const period = parts.find((p) =&gt; p.type === &quot;dayPeriod&quot;)?.value || &quot;&quot;;
+    const time = parts.filter((p) =&gt; p.type !== &quot;dayPeriod&quot;).map((p) =&gt; p.value).join(&quot;&quot;).trim();
+    t.innerHTML = esc(time) + (period ? `&lt;small&gt;${esc(period)}&lt;/small&gt;` : &quot;&quot;);
+    d.textContent = dateFmt.format(now);
+  }
+
+  function drawCountdown() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const xmasStart = new Date(year, 11, 25, 0, 0, 0);
+    const xmasEnd = new Date(year, 11, 26, 0, 0, 0);
+
+    if (now &gt;= xmasStart &amp;&amp; now &lt; xmasEnd) {
+      xmas.textContent = &quot;🎅 Merry Christmas!&quot;;
+      return;
+    }
+
+    const target = now &gt;= xmasEnd ? new Date(year + 1, 11, 25, 0, 0, 0) : xmasStart;
+    const diff = Math.max(0, target - now);
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+
+    xmas.innerHTML = `${days}&lt;span&gt;d&lt;/span&gt; ${String(hours).padStart(2, &quot;0&quot;)}&lt;span&gt;h&lt;/span&gt; ${String(mins).padStart(2, &quot;0&quot;)}&lt;span&gt;m&lt;/span&gt; ${String(secs).padStart(2, &quot;0&quot;)}&lt;span&gt;s&lt;/span&gt;`;
+  }
+
+  drawClock();
+  drawCountdown();
+  setInterval(drawCountdown, 1000);
+  setTimeout(function tick() { drawClock(); setTimeout(tick, 60000 - (Date.now() % 60000)); }, 60000 - (Date.now() % 60000));
+})();
+
+/* ---------------- typewriter ---------------- */
+(function typewriter() {
+  const el = $(&quot;typewriter&quot;);
+  if (matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches) { el.textContent = CONFIG.phrases[0]; return; }
+  let p = 0, i = 0, deleting = false;
+  (function tick() {
+    const phrase = CONFIG.phrases[p];
+    i += deleting ? -1 : 1;
+    el.textContent = phrase.slice(0, i);
+    if (!deleting &amp;&amp; i === phrase.length) { deleting = true; return setTimeout(tick, 2000); }
+    if (deleting &amp;&amp; i === 0) { deleting = false; p = (p + 1) % CONFIG.phrases.length; return setTimeout(tick, 450); }
+    setTimeout(tick, deleting ? 40 : 75);
+  })();
+})();
+
+/* ---------------- Gentle Snowfall (Home &amp; Non-URL Shell) ---------------- */
+(function snowfall() {
+  const canvas = $(&quot;snowCanvas&quot;);
+  if (!canvas || matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches) return;
+  const ctx = canvas.getContext(&quot;2d&quot;);
+  let w = 0, h = 0;
+  const flakes = [];
+  const COUNT = 85;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener(&quot;resize&quot;, resize);
+  resize();
+
+  for (let i = 0; i &lt; COUNT; i++) {
+    flakes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2.6 + 1,
+      speed: Math.random() * 1.1 + 0.45,
+      drift: Math.random() * 0.6 - 0.3,
+      phase: Math.random() * Math.PI * 2,
+      alpha: Math.random() * 0.55 + 0.3
+    });
+  }
+
+  function frame() {
+    if (!document.body.classList.contains(&quot;viewing-app&quot;)) {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.speed;
+        f.phase += 0.015;
+        f.x += f.drift + Math.sin(f.phase) * 0.35;
+        if (f.y &gt; h + 6) { f.y = -6; f.x = Math.random() * w; }
+        if (f.x &gt; w + 6) f.x = -6;
+        else if (f.x &lt; -6) f.x = w + 6;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------------- start ---------------- */
+applyModeration();
+preloadInBackground();
+if (location.hash.length &gt; 1) go(location.hash.slice(1), { quiet: true });
+})();
+&lt;/script&gt;
+
+&lt;!-- ============================================================
+     Firebase: sign-in state and live moderation
+     ============================================================ --&gt;
+&lt;script type=&quot;module&quot;&gt;
+import { initializeApp, getApps } from &quot;https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js&quot;;
+import { getAuth, onAuthStateChanged, signOut } from &quot;https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js&quot;;
+import { getFirestore, doc, getDoc, onSnapshot, setDoc } from &quot;https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js&quot;;
+
+const firebaseConfig = {
+  apiKey: &quot;AIzaSyATVXYp7ITrYVIPw75x52Y4DqbnjCvaHYI&quot;,
+  authDomain: &quot;justice-58f2f.firebaseapp.com&quot;,
+  projectId: &quot;justice-58f2f&quot;,
+  storageBucket: &quot;justice-58f2f.firebasestorage.app&quot;,
+  messagingSenderId: &quot;797966299171&quot;,
+  appId: &quot;1:797966299171:web:d4b7e905320a29c3cf0196&quot;
+};
+const APP_ID = typeof __app_id !== &quot;undefined&quot; ? __app_id : firebaseConfig.projectId;
+const MOD_DOC = [&quot;artifacts&quot;, APP_ID, &quot;public&quot;, &quot;data&quot;, &quot;system&quot;, &quot;moderation&quot;];
+
+const app = getApps()[0] || initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const Justice = window.Justice;
+
+window.JusticeAuth.signOut = () =&gt; signOut(auth);
+window.justiceSignOutUser = window.JusticeAuth.signOut;
+
+window.JusticeSaveUserDoc = async (uid, partialData) =&gt; {
+  if (!uid || !partialData) return;
+  try {
+    await setDoc(doc(db, &quot;artifacts&quot;, APP_ID, &quot;users&quot;, uid, &quot;profile&quot;, &quot;main&quot;), partialData, { merge: true });
+  } catch (err) {
+    console.error(&quot;Failed to save user profile data:&quot;, err);
+  }
+};
+
+window.JusticeSavePlugins = async (uid, plugins) =&gt; {
+  if (!uid) return;
+  await window.JusticeSaveUserDoc(uid, { installedPlugins: plugins });
+};
+
+function decode(v) {
+  if (!v || typeof v !== &quot;object&quot;) return null;
+  if (&quot;stringValue&quot; in v) return v.stringValue;
+  if (&quot;booleanValue&quot; in v) return Boolean(v.booleanValue);
+  if (&quot;integerValue&quot; in v) return Number(v.integerValue);
+  if (&quot;doubleValue&quot; in v) return Number(v.doubleValue);
+  if (&quot;timestampValue&quot; in v) return v.timestampValue;
+  if (&quot;arrayValue&quot; in v) return (v.arrayValue.values || []).map(decode);
+  if (&quot;mapValue&quot; in v) return Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, x]) =&gt; [k, decode(x)]));
+  return null;
+}
+
+let pollTimer = null;
+async function pollViaRest() {
+  try {
+    const headers = {};
+    if (auth.currentUser) headers.Authorization = `Bearer ${await auth.currentUser.getIdToken()}`;
+    const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/${MOD_DOC.join(&quot;/&quot;)}?key=${firebaseConfig.apiKey}`;
+    const res = await fetch(url, { cache: &quot;no-store&quot;, headers });
+    if (res.ok) {
+      const json = await res.json();
+      if (json.fields) Justice.setGlobal(decode({ mapValue: { fields: json.fields } }));
+    }
+  } catch {}
+}
+
+let unsubGlobal = null;
+function watchGlobal() {
+  unsubGlobal?.();
+  unsubGlobal = onSnapshot(doc(db, ...MOD_DOC), (snap) =&gt; {
+    clearInterval(pollTimer); pollTimer = null;
+    Justice.setGlobal(snap.exists() ? snap.data() : {});
+  }, () =&gt; {
+    pollViaRest();
+    if (!pollTimer) pollTimer = setInterval(pollViaRest, 15000);
+  });
+}
+
+let unsubUser = null;
+async function watchUser(uid) {
+  unsubUser?.(); unsubUser = null;
+  if (!uid) { Justice.setUserDoc(null); return; }
+  const userRef = doc(db, &quot;artifacts&quot;, APP_ID, &quot;users&quot;, uid, &quot;profile&quot;, &quot;main&quot;);
+  try {
+    const initialSnap = await getDoc(userRef);
+    if (initialSnap.exists()) {
+      Justice.setUserDoc(initialSnap.data());
+    }
+  } catch {}
+  unsubUser = onSnapshot(userRef,
+    (snap) =&gt; Justice.setUserDoc(snap.exists() ? snap.data() : {}),
+    () =&gt; {});
+}
+
+onAuthStateChanged(auth, (user) =&gt; {
+  Justice.setUser(user);
+  watchUser(user?.uid || null);
+  watchGlobal();
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></xhtml:iframe>
+    </xhtml:div>
+  </foreignObject>
+</svg>
